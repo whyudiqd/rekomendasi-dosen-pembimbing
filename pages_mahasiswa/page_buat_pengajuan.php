@@ -8,7 +8,7 @@
                     <input type="text" id="judul" name="judul" class="w-full px-4 py-2 mt-1 border border-gray-300 rounded-md focus:ring-[#114224] focus:border-[#114224]" required>
                 </div>
                 <div>
-                    <label for="abstrak" class="block text-sm font-medium text-gray-700">Abstrak / Kata Kunci</label>
+                    <label for="abstrak" class="block text-sm font-medium text-gray-700">Deskripsi Skripsi</label>
                     <textarea id="abstrak" name="abstrak" rows="5" class="w-full px-4 py-2 mt-1 border border-gray-300 rounded-md focus:ring-[#114224] focus:border-[#114224]" required></textarea>
                 </div>
                 <div>
