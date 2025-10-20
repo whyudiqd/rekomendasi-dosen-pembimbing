@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login Sistem - Palet Hijau</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      .toggle-container {
+        position: relative;
+        display: flex;
+        background-color: #e2e8f0;
+        border-radius: 9999px;
+        padding: 4px;
+      }
+      .toggle-bg {
+        position: absolute;
+        top: 4px;
+        left: 4px;
+        height: calc(100% - 8px);
+        width: calc(50% - 4px);
+        background-color: #114224;
+        border-radius: 9999px;
+        transition: transform 0.3s ease-in-out;
+        z-index: 1;
+      }
+      #admin:checked ~ .toggle-bg {
+        transform: translateX(100%);
+      }
+      .role-label {
+        position: relative;
+        z-index: 2;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-slate-100 flex items-center justify-center min-h-screen font-sans"
+  >
+    <div class="w-full max-w-md p-8 space-y-6 bg-white rounded-xl shadow-lg">
+      <div class="flex justify-center">
+        <svg
+          class="w-20 h-20 text-[#114224]"
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.5"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"
+          />
+        </svg>
+      </div>
+      <h2 class="text-3xl font-bold text-center text-gray-800">
+        Masuk ke Akun Anda
+      </h2>
+
+      <form
+        id="loginForm"
+        action="proses_login.php"
+        method="POST"
+        class="space-y-6"
+      >
+        <div>
+          <label
+            for="login_identifier"
+            class="block text-sm font-medium text-gray-700"
+            >NIM</label
+          >
+          <input
+            type="text"
+            name="login_identifier"
+            id="login_identifier"
+            class="w-full px-4 py-2 mt-2 text-gray-700 bg-white border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#114224] focus:border-[#114224]"
+            placeholder="Masukkan NIM Anda"
+            required
+          />
+        </div>
+        <div>
+          <label for="password" class="block text-sm font-medium text-gray-700"
+            >Password</label
+          >
+          <div class="relative mt-2">
+            <input
+              type="password"
+              name="password"
+              id="password"
+              class="w-full px-4 py-2 text-gray-700 bg-white border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#114224] focus:border-[#114224] pr-10"
+              required
+            />
+            <button
+              type="button"
+              id="togglePassword"
+              class="absolute inset-y-0 right-0 flex items-center px-3 text-gray-500 hover:text-gray-700"
+            >
+              <svg
+                id="eye-open"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                class="w-5 h-5"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"
+                />
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                />
+              </svg>
+              <svg
+                id="eye-closed"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                class="w-5 h-5 hidden"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M3.98 8.223A10.477 10.477 0 001.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.45 10.45 0 0112 4.5c4.756 0 8.773 3.162 10.065 7.498a10.523 10.523 0 01-4.293 5.774M6.228 6.228L3 3m3.228 3.228l3.65 3.65m7.894 7.894L21 21m-3.228-3.228l-3.65-3.65m0 0a3 3 0 10-4.243-4.243m4.243 4.243L6.228 6.228"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2"
+            >Login Sebagai</label
+          >
+          <div class="toggle-container w-full">
+            <div class="toggle-bg"></div>
+            <input
+              type="radio"
+              name="role"
+              id="mahasiswa"
+              value="mahasiswa"
+              class="hidden"
+              checked
+            />
+            <label
+              for="mahasiswa"
+              class="role-label flex-1 text-center py-2 px-4 rounded-full cursor-pointer transition-colors duration-300 text-gray-700"
+              >Mahasiswa</label
+            >
+            <input
+              type="radio"
+              name="role"
+              id="admin"
+              value="admin"
+              class="hidden"
+            />
+            <label
+              for="admin"
+              class="role-label flex-1 text-center py-2 px-4 rounded-full cursor-pointer transition-colors duration-300 text-gray-700"
+              >Admin</label
+            >
+          </div>
+        </div>
+        <div>
+          <button
+            id="submitButton"
+            type="submit"
+            class="w-full px-4 py-3 font-semibold text-white bg-[#114224] rounded-md hover:bg-[#0d321b] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#114224] transition-colors duration-300 flex items-center justify-center"
+          >
+            <svg
+              id="spinner"
+              class="animate-spin -ml-1 mr-3 h-5 w-5 text-white hidden"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+            >
+              <circle
+                class="opacity-25"
+                cx="12"
+                cy="12"
+                r="10"
+                stroke="currentColor"
+                stroke-width="4"
+              ></circle>
+              <path
+                class="opacity-75"
+                fill="currentColor"
+                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+              ></path>
+            </svg>
+            <span id="buttonText">Login</span>
+          </button>
+        </div>
+      </form>
+      <div
+        id="formMessage"
+        class="hidden p-4 text-sm rounded-lg"
+        role="alert"
+      ></div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const loginForm = document.getElementById("loginForm");
+        const formMessage = document.getElementById("formMessage");
+        const submitButton = document.getElementById("submitButton");
+        const spinner = document.getElementById("spinner");
+        const buttonText = document.getElementById("buttonText");
+        const roleInputs = document.querySelectorAll('input[name="role"]');
+        const identifierInput = document.getElementById("login_identifier");
+        const identifierLabel = document.querySelector(
+          'label[for="login_identifier"]'
+        );
+
+        // --- Logika untuk mengubah Label dan Placeholder ---
+        roleInputs.forEach((input) => {
+          input.addEventListener("change", function () {
+            if (this.id === "admin") {
+              identifierLabel.textContent = "Username";
+              identifierInput.placeholder = "Masukkan username Anda";
+            } else {
+              identifierLabel.textContent = "NIM";
+              identifierInput.placeholder = "Masukkan NIM Anda";
+            }
+          });
+        });
+
+        // --- Logika Submit Form ---
+        loginForm.addEventListener("submit", function (event) {
+          event.preventDefault();
+          formMessage.classList.add("hidden");
+          setLoading(true);
+          const formData = new FormData(loginForm);
+
+          fetch("proses_login.php", { method: "POST", body: formData })
+            .then((response) => response.json())
+            .then((data) => {
+              if (data.status === "success") {
+                showMessage("success", "Login berhasil! Mengalihkan...");
+                setTimeout(() => {
+                  window.location.href = data.redirect;
+                }, 1000);
+              } else {
+                showMessage("error", data.message);
+                setLoading(false);
+              }
+            })
+            .catch((error) => {
+              showMessage("error", "Terjadi kesalahan. Silakan coba lagi.");
+              setLoading(false);
+              console.error("Error:", error);
+            });
+        });
+
+        function showMessage(type, message) {
+          formMessage.textContent = message;
+          formMessage.className = "p-4 text-sm rounded-lg ";
+          if (type === "success") {
+            formMessage.classList.add("bg-green-100", "text-green-700");
+          } else {
+            formMessage.classList.add("bg-red-100", "text-red-700");
+          }
+          formMessage.classList.remove("hidden");
+        }
+
+        function setLoading(isLoading) {
+          submitButton.disabled = isLoading;
+          if (isLoading) {
+            spinner.classList.remove("hidden");
+            buttonText.textContent = "Memproses...";
+          } else {
+            spinner.classList.add("hidden");
+            buttonText.textContent = "Login";
+          }
+        }
+
+        // --- Logika UI Tambahan (Toggle Password & Switch) ---
+        const passwordInput = document.getElementById("password");
+        const togglePasswordButton = document.getElementById("togglePassword");
+        const eyeOpenIcon = document.getElementById("eye-open");
+        const eyeClosedIcon = document.getElementById("eye-closed");
+        const toggleBg = document.querySelector(".toggle-bg");
+        togglePasswordButton.addEventListener("click", function () {
+          const isPassword = passwordInput.type === "password";
+          passwordInput.type = isPassword ? "text" : "password";
+          eyeOpenIcon.classList.toggle("hidden", isPassword);
+          eyeClosedIcon.classList.toggle("hidden", !isPassword);
+        });
+        roleInputs.forEach((input) => {
+          input.addEventListener("change", function () {
+            if (this.id === "admin") {
+              toggleBg.style.transform = "translateX(100%)";
+            } else {
+              toggleBg.style.transform = "translateX(0)";
+            }
+            roleInputs.forEach((otherInput) => {
+              const otherLabel = document.querySelector(
+                `label[for="${otherInput.id}"]`
+              );
+              if (otherInput.checked) {
+                otherLabel.classList.add("text-white", "font-semibold");
+                otherLabel.classList.remove("text-gray-700");
+              } else {
+                otherLabel.classList.remove("text-white", "font-semibold");
+                otherLabel.classList.add("text-gray-700");
+              }
+            });
+          });
+        });
+        document.getElementById("mahasiswa").checked = true;
+        toggleBg.style.transform = "translateX(0)";
+        const mahasiswaLabel = document.querySelector('label[for="mahasiswa"]');
+        mahasiswaLabel.classList.add("text-white", "font-semibold");
+        mahasiswaLabel.classList.remove("text-gray-700");
+        const adminLabel = document.querySelector('label[for="admin"]');
+        adminLabel.classList.remove("text-white", "font-semibold");
+        adminLabel.classList.add("text-gray-700");
+      });
+    </script>
+  </body>
+</html>
