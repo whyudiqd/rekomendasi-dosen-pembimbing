@@ -1,8 +1,8 @@
 <?php
-$host = "localhost";
+$host = "mysql.railway.internal";
 $user = "root"; // default user XAMPP
-$pass = "root"; // default password XAMPP biasanya kosong
-$db   = "db_rekomendasi";
+$pass = "sFDoSuxdRSrJJLJlHhmRbOrEEVwRJxBh"; // default password XAMPP biasanya kosong
+$db   = "railway";
 
 $conn = new mysqli($host, $user, $pass, $db);
 
